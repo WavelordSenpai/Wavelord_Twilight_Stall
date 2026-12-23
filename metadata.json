@@ -1,0 +1,6 @@
+{
+  "name": "WAVELORD: The Midnight Market",
+  "description": "A free, in-browser interactive 7-stage market story and film studio built with Three.js, Canvas, Web Audio API, speechSynthesis, SpeechRecognition, and MediaRecorder.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

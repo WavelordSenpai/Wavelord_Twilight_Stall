@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-midnight: #081418;
+  --color-midnight-elevated: #0e2026;
+  --color-midnight-panel: #122930;
+  --color-lantern: #f4b942;
+  --color-lantern-soft: #ffd778;
+  --color-parchment: #f5efe2;
+  --color-teal-market: #1f7a75;
+  --color-lacquer: #c94a38;
+}
+
+@layer base {
+  html {
+    background-color: #081418;
+    color: #f5efe2;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #081418;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  select,
+  input[type="text"] {
+    touch-action: manipulation;
+  }
+}
+
+/* Custom accessible range sliders for mobile Chrome thumbs */
+input[type="range"].market-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(245, 239, 226, 0.16);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].market-slider:focus-visible {
+  box-shadow: 0 0 0 2px #f4b942;
+}
+
+input[type="range"].market-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #f4b942;
+  border: 2px solid #081418;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].market-slider::-webkit-slider-thumb:active {
+  transform: scale(1.12);
+}
+
+input[type="range"].market-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #f4b942;
+  border: 2px solid #081418;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.safe-pb {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+.safe-pt {
+  padding-top: env(safe-area-inset-top);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes gentle-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stage-enter {
+  animation: gentle-fade-in 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-enter {
+    animation: none;
+  }
+}
